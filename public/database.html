@@ -293,13 +293,13 @@
             }
 
             //Display all cards
-            function mainCardDisplay() {
+            async function mainCardDisplay() {
                 let cardDisplay = document.getElementById('cardsDisplay');
                 people.forEach(function(person) {
                     cardDisplay.innerHTML += createPersonCard(person);
                 });
-                const protocol = window.location.protocol === 'http:' ? 'ws' : 'wss';
-                const socket = new WebSocket(`${protocol}://${window.location.host}/ws`);
+                const protocol = await window.location.protocol === 'http:' ? 'ws' : 'wss';
+                const socket = await new WebSocket(`${protocol}://${window.location.host}/ws`);
                 socket.onmessage = (event) => {
                     person = JSON.parse(event.data)
                     cardDisplay.innerHTML += createPersonCard(person);

@@ -186,11 +186,11 @@
                             sex: sexSelector.value,
                             type: typeSelector.value
                         })
-                    }).then(response => {
+                    }).then(async response => {
                         if (response.status === 200) {
                             return response.json();
-                            const protocol = window.location.protocol === 'http:' ? 'ws' : 'wss';
-                            const socket = new WebSocket(`${protocol}://${window.location.host}/ws`);
+                            const protocol = await window.location.protocol === 'http:' ? 'ws' : 'wss';
+                            const socket = await new WebSocket(`${protocol}://${window.location.host}/ws`);
                             socket.onopen = () => {
                                 socket.send(JSON.stringify({
                                     username: usernameInput.value.toLowerCase(),
